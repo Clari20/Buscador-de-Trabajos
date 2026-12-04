@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Job Listings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <h1 class="visually-hidden">Job listings</h1>
+  </header>
+
+  <main class="container">
+    <!-- Barra de filtros (aparece al elegir una etiqueta) -->
+    <section class="filters" id="filters" aria-label="Active filters" hidden>
+      <ul class="filters__list" id="filters-list" role="list"></ul>
+      <button type="button" class="filters__clear" id="clear-filters">Clear</button>
+    </section>
+
+    <p class="visually-hidden" role="status" id="results-status"></p>
+
+    <ul class="jobs" id="jobs" role="list">
+      <li class="job job--featured" data-role="frontend" data-level="senior" data-languages="html css javascript" data-tools="">
+        <img class="job__logo" src="./images/photosnap.svg" alt="Photosnap logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Photosnap
+            <span class="badge badge--new">New!</span>
+            <span class="badge badge--featured">Featured</span>
+          </p>
+          <h2 class="job__position"><a href="#">Senior Frontend Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>1d ago</li>
+            <li>Full Time</li>
+            <li>USA only</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Senior">Senior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="HTML">HTML</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="CSS">CSS</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+        </ul>
+      </li>
+
+      <li class="job job--featured" data-role="fullstack" data-level="midweight" data-languages="python" data-tools="react">
+        <img class="job__logo" src="./images/manage.svg" alt="Manage logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Manage
+            <span class="badge badge--new">New!</span>
+            <span class="badge badge--featured">Featured</span>
+          </p>
+          <h2 class="job__position"><a href="#">Fullstack Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>1d ago</li>
+            <li>Part Time</li>
+            <li>Remote</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Fullstack">Fullstack</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Midweight">Midweight</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="Python">Python</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="React">React</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="react sass">
+        <img class="job__logo" src="./images/account.svg" alt="Account logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Account
+            <span class="badge badge--new">New!</span>
+          </p>
+          <h2 class="job__position"><a href="#">Junior Frontend Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>2d ago</li>
+            <li>Part Time</li>
+            <li>USA only</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="React">React</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Sass">Sass</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="frontend" data-level="junior" data-languages="css javascript" data-tools="">
+        <img class="job__logo" src="./images/myhome.svg" alt="MyHome logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            MyHome
+          </p>
+          <h2 class="job__position"><a href="#">Junior Frontend Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>5d ago</li>
+            <li>Contract</li>
+            <li>USA only</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="CSS">CSS</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="fullstack" data-level="midweight" data-languages="javascript ruby" data-tools="sass">
+        <img class="job__logo" src="./images/loop-studios.svg" alt="Loop Studios logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Loop Studios
+          </p>
+          <h2 class="job__position"><a href="#">Software Engineer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>1w ago</li>
+            <li>Full Time</li>
+            <li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Fullstack">Fullstack</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Midweight">Midweight</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="Ruby">Ruby</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Sass">Sass</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="backend" data-level="junior" data-languages="ruby" data-tools="ror">
+        <img class="job__logo" src="./images/faceit.svg" alt="FaceIt logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            FaceIt
+          </p>
+          <h2 class="job__position"><a href="#">Junior Backend Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>2w ago</li>
+            <li>Full Time</li>
+            <li>UK only</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Backend">Backend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="Ruby">Ruby</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="RoR">RoR</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="frontend" data-level="junior" data-languages="html javascript" data-tools="sass">
+        <img class="job__logo" src="./images/shortly.svg" alt="Shortly logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Shortly
+          </p>
+          <h2 class="job__position"><a href="#">Junior Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>2w ago</li>
+            <li>Full Time</li>
+            <li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="HTML">HTML</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Sass">Sass</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="vue sass">
+        <img class="job__logo" src="./images/insure.svg" alt="Insure logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Insure
+          </p>
+          <h2 class="job__position"><a href="#">Junior Frontend Developer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>2w ago</li>
+            <li>Full Time</li>
+            <li>USA only</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Vue">Vue</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Sass">Sass</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="fullstack" data-level="midweight" data-languages="javascript python" data-tools="django">
+        <img class="job__logo" src="./images/eyecam-co.svg" alt="Eyecam Co. logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            Eyecam Co.
+          </p>
+          <h2 class="job__position"><a href="#">Full Stack Engineer</a></h2>
+          <ul class="job__meta" role="list">
+            <li>3w ago</li>
+            <li>Full Time</li>
+            <li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Fullstack">Fullstack</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Midweight">Midweight</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="Python">Python</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Django">Django</button></li>
+        </ul>
+      </li>
+
+      <li class="job" data-role="frontend" data-level="junior" data-languages="javascript" data-tools="react sass">
+        <img class="job__logo" src="./images/the-air-filter-company.svg" alt="The Air Filter Company logo" width="88" height="88">
+        <div class="job__info">
+          <p class="job__company">
+            The Air Filter Company
+          </p>
+          <h2 class="job__position"><a href="#">Front-end Dev</a></h2>
+          <ul class="job__meta" role="list">
+            <li>1mo ago</li>
+            <li>Part Time</li>
+            <li>Worldwide</li>
+          </ul>
+        </div>
+        <ul class="job__tags" role="list" aria-label="Filter by">
+          <li><button type="button" class="tag" data-category="role" data-value="Frontend">Frontend</button></li>
+          <li><button type="button" class="tag" data-category="level" data-value="Junior">Junior</button></li>
+          <li><button type="button" class="tag" data-category="languages" data-value="JavaScript">JavaScript</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="React">React</button></li>
+          <li><button type="button" class="tag" data-category="tools" data-value="Sass">Sass</button></li>
+        </ul>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="https://github.com/Clari20">Clara Mitre</a>.
+  </footer>
+</body>
+</html>
